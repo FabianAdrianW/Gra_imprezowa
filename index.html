@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Ekipa – gry imprezowe</title>
+<meta name="claude:search" content="Mobilna gra imprezowa po polsku z czterema grami towarzyskimi na jednym telefonie: Tabu, Impostor, Tajniacy i Czółko. Gracze ustawiają drużyny, wybierają kategorie i podają sobie telefon w kółku. Jasne, kolorowe karty gier, duże przyciski, minutniki i tablice wyników. Podobne do Heads Up, Codenames, Taboo i Spyfall.">
+<meta name="theme-color" content="#17140f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="desk" aria-label="O grze">
+ <h1>Gry na <span>ekipę</span></h1>
+ <p>Tabu, Impostor, Tajniacy i Czółko na jednym telefonie. Podawajcie go w kółku – bez kont i bez internetu.</p>
+ <div class="sw4"><i style="background:#ff4d2e"></i><i style="background:#6c4dff"></i><i style="background:#2563eb"></i><i style="background:#ffbf1f"></i></div>
+ <div class="qr"><div id="qr"></div><div><b>Zagraj na telefonie</b><span>Zeskanuj kod aparatem i dodaj grę do ekranu głównego. Obok możesz wypróbować ją od razu.</span></div></div>
+</aside>
+<div class="device"><div id="app" aria-live="polite"><div class="boot">Ekipa</div></div><div id="layer"></div></div>
+<script src="data/tabu.js"></script>
+<script src="data/czolko.js"></script>
+<script src="data/tajniacy.js"></script>
+<script src="data/impostor.js"></script>
+<script src="app.js"></script>
+<script>
+if(matchMedia('(min-width:820px) and (hover:hover)').matches){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>{try{new QRCode(document.getElementById('qr'),{text:location.href.split('#')[0],width:256,height:256,colorDark:'#17140f',colorLight:'#ffffff'})}catch(e){}};document.head.appendChild(s)}
+</script>
+</body>
+</html>
