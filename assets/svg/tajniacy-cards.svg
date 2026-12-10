@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+  <!-- 1. Card Back (Unrevealed Paper Tag) -->
+  <symbol id="card-tajniacy-back" viewBox="0 0 100 100">
+    <rect x="8" y="8" width="84" height="84" rx="14" fill="#F6F1E7" stroke="#0B0A10" stroke-width="4"/>
+    <rect x="16" y="16" width="68" height="68" rx="8" fill="none" stroke="#0B0A10" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="50" cy="50" r="14" fill="#FFD23F" stroke="#0B0A10" stroke-width="3"/>
+    <path d="M46 47c0-2.5 2-4 4-4s4 1.5 4 3.5-1.5 3-3 3.8c-.7.4-1 .9-1 2" fill="none" stroke="#0B0A10" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="57" r="1.8" fill="#0B0A10"/>
+  </symbol>
+
+  <!-- 2. Red Agent -->
+  <symbol id="card-tajniacy-red" viewBox="0 0 100 100">
+    <rect x="8" y="8" width="84" height="84" rx="14" fill="#FF5A4E" stroke="#0B0A10" stroke-width="4"/>
+    <!-- Spy silhouette -->
+    <circle cx="50" cy="40" r="14" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3"/>
+    <path d="M26 78c2-14 11-22 24-22s22 8 24 22H26z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Sunglasses -->
+    <rect x="38" y="36" width="10" height="7" rx="2" fill="#0B0A10"/>
+    <rect x="52" y="36" width="10" height="7" rx="2" fill="#0B0A10"/>
+    <line x1="48" y1="39" x2="52" y2="39" stroke="#0B0A10" stroke-width="2.5"/>
+  </symbol>
+
+  <!-- 3. Blue Agent -->
+  <symbol id="card-tajniacy-blue" viewBox="0 0 100 100">
+    <rect x="8" y="8" width="84" height="84" rx="14" fill="#4D8BFF" stroke="#0B0A10" stroke-width="4"/>
+    <!-- Hat + badge -->
+    <path d="M32 42l5-14h26l5 14H32z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="43" rx="24" ry="5" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3"/>
+    <path d="M28 78c3-13 11-20 22-20s19 7 22 20H28z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="50" cy="52" r="6" fill="#0B0A10"/>
+  </symbol>
+
+  <!-- 4. Neutral Bystander -->
+  <symbol id="card-tajniacy-neutral" viewBox="0 0 100 100">
+    <rect x="8" y="8" width="84" height="84" rx="14" fill="#D8CBB8" stroke="#0B0A10" stroke-width="4"/>
+    <!-- Coffee cup bystander -->
+    <rect x="30" y="38" width="34" height="36" rx="8" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3"/>
+    <path d="M64 46h8c4 0 7 3 7 7s-3 7-7 7h-8" fill="none" stroke="#0B0A10" stroke-width="3"/>
+    <path d="M40 28c0-4 4-4 4-8M52 28c0-4 4-4 4-8" fill="none" stroke="#0B0A10" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 5. Black Assassin -->
+  <symbol id="card-tajniacy-assassin" viewBox="0 0 100 100">
+    <rect x="8" y="8" width="84" height="84" rx="14" fill="#15131F" stroke="#FF4D6D" stroke-width="4"/>
+    <!-- Sticker skull -->
+    <path d="M30 46c0-13 9-22 20-22s20 9 20 22c0 8-4 14-8 17v11H38V63c-4-3-8-9-8-17z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="42" cy="46" r="5" fill="#FF4D6D" stroke="#0B0A10" stroke-width="2"/>
+    <circle cx="58" cy="46" r="5" fill="#FF4D6D" stroke="#0B0A10" stroke-width="2"/>
+    <path d="M47 56l3-4 3 4z" fill="#0B0A10"/>
+    <line x1="45" y1="65" x2="45" y2="74" stroke="#0B0A10" stroke-width="3"/>
+    <line x1="55" y1="65" x2="55" y2="74" stroke="#0B0A10" stroke-width="3"/>
+  </symbol>
+
+</svg>

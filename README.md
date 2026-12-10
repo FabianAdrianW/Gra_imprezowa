@@ -1,13 +1,27 @@
-# Ekipa – gry imprezowe
+# Ekipa — gry imprezowe
 
-Cztery gry towarzyskie na jednym telefonie: **Tabu**, **Impostor**, **Tajniacy** i **Czółko**. Ponad 1900 haseł po polsku, własne talie, działa offline (PWA).
+4 gry imprezowe na jeden telefon: **Tabu, Impostor, Tajniacy i Czółko**. 1500+ polskich haseł, działa offline (PWA).
 
-**Zagraj:** https://fabianadrianw.github.io/Gra_imprezowa/
+Styl: *Late-Night Sticker Pop* — neo-brutalizm z naklejkami, ciemne tło, osobny kolor każdej gry.
 
-- Na telefonie: otwórz link i dodaj do ekranu głównego (Safari: Udostępnij → Do ekranu początkowego; Chrome: ⋮ → Zainstaluj aplikację).
-- Na komputerze gra wyświetla się w ramce telefonu, obok jest kod QR do zeskanowania.
+## Uruchomienie lokalne
+
+```bash
+python3 -m http.server 8080   # albo: npx serve .
+```
+
+Otwórz `http://localhost:8080`. Moduły ES nie działają z `file://`.
 
 ## Struktura
-- `index.html`, `app.css`, `app.js` – aplikacja (vanilla JS, bez budowania)
-- `data/*.js` – bazy haseł (Tabu, Czółko, Tajniacy, Impostor)
-- `sw.js`, `manifest.webmanifest` – tryb offline i instalacja
+
+- `index.html`, `manifest.json`, `sw.js` — powłoka PWA i cache offline
+- `css/` — `tokens.css` (design tokens), `base.css`, `components.css`, `screens.css`, `animations.css`
+- `js/` — `main.js` (start), `router.js`, `state.js` (localStorage), `data-loader.js`, `audio.js` (dźwięki z Web Audio), `haptics.js`, `wakelock.js`, `sensors.js` (przechył w Czółku), `ui/`, `screens/`, `games/`
+- `assets/svg/` — logo, maskotki, karty, ilustracje, konfetti, ikony (SVG sprite)
+- `data/` — talie haseł (nie zmieniać formatu)
+
+## Wdrożenie
+
+GitHub Pages z gałęzi `main` (katalog główny). Wszystkie ścieżki są względne (`./`). Po zmianie plików podbij wersję `CACHE` w `sw.js`.
+
+Skróty: `#tabu`, `#impostor`, `#tajniacy`, `#czolko` otwierają od razu ustawienia gry.

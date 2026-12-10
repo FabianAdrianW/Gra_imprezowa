@@ -1,0 +1,319 @@
+/* ==========================================================================
+   EKIPA — DESIGN TOKENS (Late-Night Sticker Pop)
+   File: css/tokens.css
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR PALETTE — BASE SURFACES & INK
+     ------------------------------------------------------------------------ */
+  --bg-canvas: #131119;
+  --bg-canvas-elevated: #191623;
+  --surface-default: #1D1A27;
+  --surface-hover: #242031;
+  --surface-pressed: #181521;
+  --surface-disabled: #1A1823;
+  --surface-raised: #282436;
+
+  --ink-outline: #0B0A10;
+  --ink-shadow: #0B0A10;
+
+  --paper-bg: #F7F3EC;
+  --paper-hover: #FFFBF2;
+  --paper-pressed: #E6DFD1;
+  --paper-disabled: #B8B2A6;
+  --paper-ink: #0B0A10;
+  --paper-ink-muted: #4A4458;
+
+  --text-primary: #F6F1E7;
+  --text-secondary: #C5BED6;
+  --text-muted: #938BA8;
+  --text-disabled: #635C75;
+  --text-on-accent: #0B0A10;
+
+  /* ------------------------------------------------------------------------
+     2. COLOR PALETTE — SEMANTIC STATES
+     ------------------------------------------------------------------------ */
+  --semantic-success: #3DDC97;
+  --semantic-success-hover: #5BE5A9;
+  --semantic-success-pressed: #25BD7C;
+  --semantic-success-disabled: #245746;
+  --semantic-success-ink: #0B0A10;
+
+  --semantic-danger: #FF4D6D;
+  --semantic-danger-hover: #FF6B86;
+  --semantic-danger-pressed: #E03152;
+  --semantic-danger-disabled: #5C2836;
+  --semantic-danger-ink: #0B0A10;
+
+  --semantic-warning: #FFD23F;
+  --semantic-warning-hover: #FFDE6B;
+  --semantic-warning-pressed: #E3B51F;
+  --semantic-warning-disabled: #5E5028;
+  --semantic-warning-ink: #0B0A10;
+
+  --semantic-info: #4D8BFF;
+  --semantic-info-hover: #6DA1FF;
+  --semantic-info-pressed: #2E6FE6;
+  --semantic-info-disabled: #263B63;
+  --semantic-info-ink: #0B0A10;
+
+  /* ------------------------------------------------------------------------
+     3. COLOR PALETTE — GAME ACCENTS & TEAMS
+     ------------------------------------------------------------------------ */
+  --game-tabu: #FF4D6D;
+  --game-tabu-hover: #FF6B86;
+  --game-tabu-pressed: #E03152;
+  --game-tabu-disabled: #5C2836;
+  --game-tabu-tint: #331B26;
+
+  --game-impostor: #B388FF;
+  --game-impostor-hover: #C6A3FF;
+  --game-impostor-pressed: #9663F2;
+  --game-impostor-disabled: #3E3159;
+  --game-impostor-tint: #271E3A;
+
+  --game-tajniacy: #3DDC97;
+  --game-tajniacy-hover: #5BE5A9;
+  --game-tajniacy-pressed: #25BD7C;
+  --game-tajniacy-disabled: #245746;
+  --game-tajniacy-tint: #19302A;
+
+  --game-czolko: #FFD23F;
+  --game-czolko-hover: #FFDE6B;
+  --game-czolko-pressed: #E3B51F;
+  --game-czolko-disabled: #5E5028;
+  --game-czolko-tint: #332B19;
+
+  /* Tajniacy Teams & Roles */
+  --team-red: #FF5A4E;
+  --team-red-hover: #FF776D;
+  --team-red-pressed: #DF3D31;
+  --team-red-tint: #361C1E;
+  --team-red-ink: #0B0A10;
+
+  --team-blue: #4D8BFF;
+  --team-blue-hover: #6DA1FF;
+  --team-blue-pressed: #2E6FE6;
+  --team-blue-tint: #1B2740;
+  --team-blue-ink: #0B0A10;
+
+  --role-neutral: #D8CBB8;
+  --role-neutral-ink: #0B0A10;
+  --role-assassin: #15131F;
+  --role-assassin-border: #FF4D6D;
+  --role-assassin-ink: #F6F1E7;
+
+  /* Active Game Accent Defaults (Home / Neutral uses Czółko yellow pop) */
+  --accent: #FFD23F;
+  --accent-hover: #FFDE6B;
+  --accent-pressed: #E3B51F;
+  --accent-disabled: #5E5028;
+  --accent-tint: #332B19;
+  --accent-ink: #0B0A10;
+
+  /* Focus Ring */
+  --focus-ring-color: #F6F1E7;
+  --focus-ring-offset: 3px;
+  --focus-ring-width: 3px;
+
+  /* Backdrop & Grain */
+  --scrim-bg: rgba(9, 8, 13, 0.72);
+  --grain-opacity: 0.03;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING SCALE (4px base grid)
+     ------------------------------------------------------------------------ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* Layout Constraints */
+  --touch-min: 56px;
+  --screen-pad-x: 16px;
+  --screen-pad-y: 16px;
+  --screen-max-w: 480px;
+  --topbar-h: 64px;
+  --bottombar-h: 88px;
+
+  /* ------------------------------------------------------------------------
+     5. RADII
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     6. BORDERS & HARD OFFSET SHADOWS (Neo-Brutalist Sticker Style)
+     ------------------------------------------------------------------------ */
+  --border-width: 1px;
+  --border-width-thin: 2px;
+  --border-default: 1px solid var(--hairline);
+  --border-paper: 1px solid rgba(11, 10, 16, 0.08);
+  --border-accent: 1px solid var(--accent);
+
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 24px -12px rgba(0, 0, 0, 0.75), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, 0.8), 0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  --shadow-sticker: 0 10px 24px -12px rgba(0, 0, 0, 0.75);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.12);
+  --hairline-ink: rgba(11, 10, 16, 0.1);
+  --btn-depth: inset 0 -3px 0 rgba(11, 10, 16, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --btn-depth-dark: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+
+  /* Pressed translation matches shadow offset */
+  --press-x: 0px;
+  --press-y: 1px;
+
+  /* ------------------------------------------------------------------------
+     7. TYPOGRAPHY SCALE (Responsive clamp, readable at 1.5 m)
+     ------------------------------------------------------------------------ */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --weight-regular: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-display: 800;
+
+  /* UI Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);     /* 12px–13px */
+  --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.9375rem);     /* 14px–15px */
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);       /* 16px–17px */
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);      /* 18px–20px */
+  --text-xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);      /* 22px–26px */
+  --text-2xl: clamp(1.75rem, 1.55rem + 1vw, 2.125rem);        /* 28px–34px */
+  --text-3xl: clamp(2.125rem, 1.85rem + 1.4vw, 2.75rem);      /* 34px–44px */
+
+  /* Word Card & Forehead Scale (Guaranteed >= 40px) */
+  --text-word: clamp(2.5rem, 2.2rem + 1.8vw, 3.25rem);        /* 40px–52px */
+  --text-forehead: clamp(3.25rem, 2.5rem + 4vw, 5.25rem);     /* 52px–84px (Czółko landscape) */
+  --text-timer: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);      /* 28px–36px */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.45;
+
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.06em;
+
+  /* ------------------------------------------------------------------------
+     8. MOTION TOKENS
+     ------------------------------------------------------------------------ */
+  --dur-instant: 80ms;
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 360ms;
+  --dur-celebrate: 650ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear: linear;
+
+  /* ------------------------------------------------------------------------
+     9. Z-INDEX LAYERS
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-grain: 5;
+  --z-sticky: 20;
+  --z-topbar: 40;
+  --z-bottombar: 50;
+  --z-handoff: 70;
+  --z-sheet-backdrop: 100;
+  --z-sheet: 110;
+  --z-modal-backdrop: 200;
+  --z-modal: 210;
+  --z-confetti: 250;
+  --z-toast: 300;
+  --z-splash: 400;
+
+  /* ------------------------------------------------------------------------
+     10. SAFE AREAS (iOS / Android Gesture Bars & Notches)
+     ------------------------------------------------------------------------ */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* ==========================================================================
+   GAME ACCENT SWITCHING ([data-game] on <body> or #app)
+   ========================================================================== */
+[data-game="tabu"] {
+  --accent: var(--game-tabu);
+  --accent-hover: var(--game-tabu-hover);
+  --accent-pressed: var(--game-tabu-pressed);
+  --accent-disabled: var(--game-tabu-disabled);
+  --accent-tint: var(--game-tabu-tint);
+  --accent-ink: #0B0A10;
+}
+
+[data-game="impostor"] {
+  --accent: var(--game-impostor);
+  --accent-hover: var(--game-impostor-hover);
+  --accent-pressed: var(--game-impostor-pressed);
+  --accent-disabled: var(--game-impostor-disabled);
+  --accent-tint: var(--game-impostor-tint);
+  --accent-ink: #0B0A10;
+}
+
+[data-game="tajniacy"] {
+  --accent: var(--game-tajniacy);
+  --accent-hover: var(--game-tajniacy-hover);
+  --accent-pressed: var(--game-tajniacy-pressed);
+  --accent-disabled: var(--game-tajniacy-disabled);
+  --accent-tint: var(--game-tajniacy-tint);
+  --accent-ink: #0B0A10;
+}
+
+[data-game="czolko"] {
+  --accent: var(--game-czolko);
+  --accent-hover: var(--game-czolko-hover);
+  --accent-pressed: var(--game-czolko-pressed);
+  --accent-disabled: var(--game-czolko-disabled);
+  --accent-tint: var(--game-czolko-tint);
+  --accent-ink: #0B0A10;
+}
+
+/* ==========================================================================
+   REDUCED MOTION OVERRIDE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-celebrate: 1ms;
+    --ease-pop: linear;
+    --press-x: 0px;
+    --press-y: 0px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

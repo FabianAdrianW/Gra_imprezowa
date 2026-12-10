@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Canvas background -->
+  <rect width="512" height="512" fill="#15131F"/>
+  <!-- Subtle neo-brutalist corner dots -->
+  <circle cx="64" cy="64" r="14" fill="#FF4D6D" stroke="#0B0A10" stroke-width="6"/>
+  <circle cx="448" cy="64" r="14" fill="#B388FF" stroke="#0B0A10" stroke-width="6"/>
+  <circle cx="64" cy="448" r="14" fill="#3DDC97" stroke="#0B0A10" stroke-width="6"/>
+  <circle cx="448" cy="448" r="14" fill="#4D8BFF" stroke="#0B0A10" stroke-width="6"/>
+  <!-- Hard offset shadow -->
+  <rect x="92" y="96" width="344" height="344" rx="76" transform="rotate(-4 256 256)" fill="#0B0A10"/>
+  <!-- Paper sticker die-cut outer border -->
+  <rect x="76" y="76" width="344" height="344" rx="76" transform="rotate(-4 256 256)" fill="#F6F1E7" stroke="#0B0A10" stroke-width="12"/>
+  <!-- Yellow sticker fill -->
+  <rect x="98" y="98" width="300" height="300" rx="58" transform="rotate(-4 256 256)" fill="#FFD23F" stroke="#0B0A10" stroke-width="12"/>
+  <!-- Bold chunky "E" -->
+  <g transform="rotate(-4 256 256)">
+    <!-- E offset shadow -->
+    <path d="M180 156h156v46H236v32h84v44h-84v34h100v46H180V156z" transform="translate(10 10)" fill="#0B0A10"/>
+    <!-- E main fill -->
+    <path d="M180 156h156v46H236v32h84v44h-84v34h100v46H180V156z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+  <!-- Sparkle sticker top-right -->
+  <path d="M396 108l14 30 30 14-30 14-14 30-14-30-30-14 30-14 14-30z" fill="#FF4D6D" stroke="#0B0A10" stroke-width="10" stroke-linejoin="round"/>
+</svg>

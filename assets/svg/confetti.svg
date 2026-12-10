@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- 01–04: 4-Point Stars -->
+  <symbol id="cf-01" viewBox="0 0 32 32"><path d="M16 3l3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5L16 3z" fill="#FFD23F" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-02" viewBox="0 0 32 32"><path d="M16 3l3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5L16 3z" fill="#FF4D6D" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-03" viewBox="0 0 32 32"><path d="M16 3l3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5L16 3z" fill="#3DDC97" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-04" viewBox="0 0 32 32"><path d="M16 3l3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5L16 3z" fill="#B388FF" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+
+  <!-- 05–08: Lightning Bolts -->
+  <symbol id="cf-05" viewBox="0 0 32 32"><path d="M18 3L7 18h8l-2 11 12-15h-8l1-11z" fill="#FFD23F" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-06" viewBox="0 0 32 32"><path d="M18 3L7 18h8l-2 11 12-15h-8l1-11z" fill="#4D8BFF" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-07" viewBox="0 0 32 32"><path d="M18 3L7 18h8l-2 11 12-15h-8l1-11z" fill="#FF4D6D" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-08" viewBox="0 0 32 32"><path d="M18 3L7 18h8l-2 11 12-15h-8l1-11z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+
+  <!-- 09–12: Chunky Pills / Tickets -->
+  <symbol id="cf-09" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="6" transform="rotate(-20 16 16)" fill="#3DDC97" stroke="#0B0A10" stroke-width="3"/></symbol>
+  <symbol id="cf-10" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="6" transform="rotate(20 16 16)" fill="#FF5A4E" stroke="#0B0A10" stroke-width="3"/></symbol>
+  <symbol id="cf-11" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="6" transform="rotate(-12 16 16)" fill="#B388FF" stroke="#0B0A10" stroke-width="3"/></symbol>
+  <symbol id="cf-12" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="6" transform="rotate(15 16 16)" fill="#FFD23F" stroke="#0B0A10" stroke-width="3"/></symbol>
+
+  <!-- 13–16: Sticker Triangles -->
+  <symbol id="cf-13" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#FF4D6D" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-14" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#4D8BFF" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-15" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-16" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#3DDC97" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+
+  <!-- 17–20: Polka Donuts -->
+  <symbol id="cf-17" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#FFD23F" stroke="#0B0A10" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#15131F" stroke="#0B0A10" stroke-width="2.5"/></symbol>
+  <symbol id="cf-18" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#B388FF" stroke="#0B0A10" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#15131F" stroke="#0B0A10" stroke-width="2.5"/></symbol>
+  <symbol id="cf-19" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#FF4D6D" stroke="#0B0A10" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#15131F" stroke="#0B0A10" stroke-width="2.5"/></symbol>
+  <symbol id="cf-20" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#3DDC97" stroke="#0B0A10" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#15131F" stroke="#0B0A10" stroke-width="2.5"/></symbol>
+
+  <!-- 21–24: Party Squiggles & Crowns -->
+  <symbol id="cf-21" viewBox="0 0 32 32"><path d="M5 24l4-14 7 7 7-7 4 14H5z" fill="#FFD23F" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-22" viewBox="0 0 32 32"><path d="M5 24l4-14 7 7 7-7 4 14H5z" fill="#F6F1E7" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-23" viewBox="0 0 32 32"><path d="M5 10c4-4 8 4 12 0s8 4 10 0v8c-2 4-6-4-10 0s-8-4-12 0v-8z" fill="#FF4D6D" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="cf-24" viewBox="0 0 32 32"><path d="M5 10c4-4 8 4 12 0s8 4 10 0v8c-2 4-6-4-10 0s-8-4-12 0v-8z" fill="#4D8BFF" stroke="#0B0A10" stroke-width="3" stroke-linejoin="round"/></symbol>
+</svg>

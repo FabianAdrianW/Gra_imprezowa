@@ -1,0 +1,149 @@
+/* ==========================================================================
+   EKIPA — BASE (reset, canvas, grain, shell)
+   File: css/base.css
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg-canvas);
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle film grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+button, input { font: inherit; color: inherit; }
+button { -webkit-appearance: none; appearance: none; }
+svg { display: block; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* App shell */
+#app {
+  position: relative;
+  z-index: var(--z-base);
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--screen-max-w);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-left: calc(var(--screen-pad-x) + var(--safe-left));
+  padding-right: calc(var(--screen-pad-x) + var(--safe-right));
+}
+
+.screen--fixed {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.screen__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+/* Top bar */
+.topbar {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--topbar-h) + var(--safe-top));
+  padding-top: calc(var(--safe-top) + var(--space-3));
+  padding-bottom: var(--space-2);
+}
+.topbar__title {
+  text-align: center;
+  font-size: var(--text-xl);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar__right { justify-self: end; }
+.topbar__spacer { width: 56px; height: 56px; }
+
+/* Sticky bottom action bar */
+.bottombar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-bottombar);
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 calc(-1 * (var(--screen-pad-x) + var(--safe-right))) 0 calc(-1 * (var(--screen-pad-x) + var(--safe-left)));
+  padding: var(--space-3) calc(var(--screen-pad-x) + var(--safe-right)) calc(var(--space-3) + var(--safe-bottom)) calc(var(--screen-pad-x) + var(--safe-left));
+  background: linear-gradient(to bottom, rgba(21, 19, 31, 0) 0, var(--bg-canvas) 18px);
+}
+.bottombar--stack { flex-direction: column; }
+.bottombar > .btn { flex: 1; }
+.bottombar > .btn--secondary.is-narrow { flex: 0 0 40%; }
+
+/* Portals */
+#confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-confetti);
+  pointer-events: none;
+  overflow: hidden;
+}
+#svg-sprites { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Desktop: center the phone column on a darker stage */
+@media (min-width: 720px) {
+  body { background: #0F0D17; }
+  .screen { box-shadow: 0 0 0 3px var(--ink-outline); background: var(--bg-canvas); }
+}
+
+#app { overflow-x: clip; }

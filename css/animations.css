@@ -1,0 +1,222 @@
+/* ==========================================================================
+   EKIPA — ANIMATIONS & KEYFRAMES
+   File: css/animations.css
+   ========================================================================== */
+
+@keyframes stickerPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes progressFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes screenFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tileStaggerUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screenSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes screenSlideOutRight {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastFadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+}
+
+@keyframes cardDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px) rotate(-1.5deg); }
+  40% { transform: translateX(10px) rotate(1.5deg); }
+  60% { transform: translateX(-7px) rotate(-1deg); }
+  80% { transform: translateX(7px) rotate(1deg); }
+}
+
+@keyframes cardFlip {
+  0% {
+    transform: scale(0.92) rotateY(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotateY(90deg);
+  }
+  100% {
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes scoreBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes timerUrgentPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(1); }
+}
+
+@keyframes handoffFloat {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.12) rotate(2deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes flashFeedbackIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--cf-x0), -40px, 0) rotate(0deg) scale(0.9);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cf-x1), 105dvh, 0) rotate(var(--cf-rot)) scale(1);
+  }
+}
+
+/* Utility Animation Classes */
+.anim-pop-in { animation: stickerPopIn var(--dur-slow) var(--ease-pop) both; }
+.anim-screen-in { animation: screenSlideInRight 220ms var(--ease-out) both; }
+.anim-screen-out { animation: screenSlideOutRight 180ms var(--ease-in) forwards; }
+.anim-card-in { animation: cardDealIn 200ms var(--ease-pop) both; }
+.anim-shake { animation: cardShake 240ms var(--ease-linear) both; }
+.anim-flip { animation: cardFlip 280ms var(--ease-out) both; }
+.anim-handoff-art { animation: handoffFloat 1800ms ease-in-out infinite alternate; }
+.anim-countdown { animation: countdownPop 900ms var(--ease-pop) both; }
+.anim-flash { animation: flashFeedbackIn 140ms var(--ease-out) both; }
+.toast.is-exiting { animation: toastFadeOut 150ms var(--ease-in) forwards; }
+.score-badge.is-bump { animation: scoreBump 240ms var(--ease-pop) both; }
+.timer-ring.is-urgent { animation: timerUrgentPulse 1000ms var(--ease-out) infinite; }
+
+.game-tile { animation: tileStaggerUp 220ms var(--ease-out) both; }
+.game-tile:nth-child(1) { animation-delay: 0ms; }
+.game-tile:nth-child(2) { animation-delay: 40ms; }
+.game-tile:nth-child(3) { animation-delay: 80ms; }
+.game-tile:nth-child(4) { animation-delay: 120ms; }
