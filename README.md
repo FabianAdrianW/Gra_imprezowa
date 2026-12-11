@@ -1,6 +1,10 @@
 # Ekipa — gry imprezowe
 
-4 gry imprezowe na jeden telefon: **Tabu, Impostor, Tajniacy i Czółko**. 1500+ polskich haseł, działa offline (PWA).
+4 gry imprezowe na jeden telefon: **Tabu, Impostor, Tajniacy i Czółko**. ok. 1700 polskich haseł, działa offline (PWA).
+
+**Zagraj:** https://fabianadrianw.github.io/Gra_imprezowa/ (na telefonie: „Dodaj do ekranu głównego”)
+
+> *EN: Four party games on one phone — Taboo-, Impostor-, Codenames- and Heads Up-style — as an offline-first PWA. ~1,700 hand-curated Polish prompts, no backend, no build step: vanilla ES modules, a service worker for offline play, Web Audio for sound, vibration and Wake Lock so the screen stays on, and device-orientation sensors for the tilt-to-answer mode.*
 
 Styl: *Late-Night Sticker Pop* — neo-brutalizm z naklejkami, ciemne tło, osobny kolor każdej gry.
 
