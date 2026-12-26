@@ -1,5 +1,5 @@
 // Ekipa — offline-first service worker
-const CACHE = 'ekipa-v2.2.0';
+const CACHE = 'ekipa-v2.3.0';
 const FONTS = 'ekipa-fonts-v1';
 const PRECACHE_URLS = [
   './',
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   './css/screens.css',
   './css/tokens.css',
   './data/czolko.js',
+  './data/impostor-i18n.js',
   './data/impostor.js',
   './data/tabu.js',
   './data/tajniacy.js',

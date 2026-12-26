@@ -1,6 +1,6 @@
 # Ekipa — gry imprezowe
 
-4 gry imprezowe na jeden telefon: **Tabu, Impostor, Tajniacy i Czółko**. Po polsku (ok. 1970 haseł) i po angielsku (ok. 2090), działa offline (PWA). Język zmienia przełącznik PL/EN na ekranie głównym albo w ustawieniach.
+4 gry imprezowe na jeden telefon: **Tabu, Impostor, Tajniacy i Czółko**. Po polsku (ok. 1970 haseł) i po angielsku (ok. 2090), działa offline (PWA). Język zmienia przełącznik PL/EN na ekranie głównym albo w ustawieniach. W Impostorze każdy gracz wybiera dodatkowo język swojego hasła, więc można grać w mieszanym towarzystwie (tłumaczenia: `data/impostor-i18n.js`).
 
 **Zagraj:** https://fabianadrianw.github.io/Gra_imprezowa/ (na telefonie: „Dodaj do ekranu głównego”)
 

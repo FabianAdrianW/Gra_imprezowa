@@ -28,10 +28,27 @@ export function loadDecks() {
   }));
   CATEGORIES.tabu = w.TABU.map(c => ({ id: c.id, name: c.name, count: DECKS.tabu.filter(x => x.category === c.id).length }));
 
-  DECKS.impostor = w.IMPOSTOR.flatMap(cat => split(cat.pairs).map(pair => {
-    const [word, similar] = pair.split('/').map(s => s.trim());
-    return { id: `${pre}${cat.id}:${word}`, word, similar, category: cat.id, categoryName: cat.name };
-  }));
+  // Every Impostor word and category carries both languages, so each player can pick their own
+  const src = en ? 'en' : 'pl';
+  const dst = en ? 'pl' : 'en';
+  const catNames = Object.fromEntries(['pl', 'en'].map(l => [l, Object.fromEntries((window[l === 'en' ? 'IMPOSTOR_EN' : 'IMPOSTOR'] || []).map(c => [c.id, c.name]))]));
+  DECKS.impostor = w.IMPOSTOR.flatMap(cat => {
+    const dict = new Map();
+    split(((window.IMPOSTOR_I18N || {})[cat.id] || {})[en ? 'enPl' : 'plEn'], ';').forEach(entry => {
+      const [from, to] = entry.split('=').map(s => s.trim());
+      dict.set(from.replace(/^\*/, ''), { to, local: from.startsWith('*') });
+    });
+    return split(cat.pairs).map(pair => {
+      const [word, similar] = pair.split('/').map(s => s.trim());
+      const tr = dict.get(word);
+      return {
+        id: `${pre}${cat.id}:${word}`, word, similar, category: cat.id, categoryName: cat.name,
+        words: { [src]: word, [dst]: tr ? tr.to : word },
+        categoryNames: { [src]: cat.name, [dst]: catNames[dst][cat.id] || cat.name },
+        local: !!(tr && tr.local),
+      };
+    });
+  });
   CATEGORIES.impostor = w.IMPOSTOR.map(c => ({ id: c.id, name: c.name, count: DECKS.impostor.filter(x => x.category === c.id).length }));
 
   DECKS.tajniacy = [...new Set(w.TAJNIACY.map(s => String(s).trim()).filter(Boolean))].map(word => ({ id: pre + word, word }));
@@ -63,8 +80,8 @@ export function shuffle(arr) {
  * A no-repeat draw pile for one game. Tracks used ids in state.usedWords[game].
  * When it runs out, it clears history for that game, reshuffles and calls onReshuffle().
  */
-export function createPile(game, { category = 'all', onReshuffle } = {}) {
-  const pool = DECKS[game].filter(x => category === 'all' || x.category === category);
+export function createPile(game, { category = 'all', filter = () => true, onReshuffle } = {}) {
+  const pool = DECKS[game].filter(x => (category === 'all' || x.category === category) && filter(x));
   let queue = [];
   const visible = new Set();
 

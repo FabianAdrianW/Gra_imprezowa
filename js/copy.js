@@ -5,7 +5,7 @@ import { COPY_EN } from './copy.en.js';
 export const COPY = {
  "app.name": "Ekipa",
  "app.title": "Ekipa — Gry imprezowe",
- "app.versionFooter": "Ekipa v2.2 · Działa offline · {n} haseł",
+ "app.versionFooter": "Ekipa v2.3 · Działa offline · {n} haseł",
  "loading.0": "Tasujemy hasła i chłodzimy klimat...",
  "loading.1": "Ładujemy 1500+ haseł. Dolejcie sobie w tym czasie.",
  "loading.2": "Odpalamy imprezę. Zaraz lecimy!",
@@ -79,7 +79,7 @@ export const COPY = {
  "rules.tabu.2": "Drużyna zgaduje: klikasz Zgadli (+1 pkt). Przeciwnik pilnuje i bije w Tabu (-1 pkt) przy wpadce.",
  "rules.tabu.3": "Masz ograniczoną liczbę Pasów na turę. Wygrywa ekipa z większą liczbą punktów.",
  "rules.impostor.0": "Każdy po kolei podgląda hasło, przytrzymując kartę. Nikt nie patrzy w ekran!",
- "rules.impostor.1": "Wszyscy dostają to samo hasło, oprócz Impostora — on widzi tylko kategorię.",
+ "rules.impostor.1": "Wszyscy dostają to samo hasło, oprócz Impostora — on widzi tylko kategorię. Każdy może wybrać hasło po polsku albo po angielsku.",
  "rules.impostor.2": "Mówicie po jednym skojarzeniu na osobę. Impostor blefuje, reszta go szuka.",
  "rules.impostor.3": "Głosujecie, kto kłamie. Złapany Impostor ma jedną szansę, żeby odgadnąć hasło i ukraść wygraną.",
  "rules.tajniacy.0": "2 drużyny, w każdej 1 Szef Wywiadu. Tylko Szefowie mogą podejrzeć klucz kolorów.",
@@ -155,6 +155,7 @@ export const COPY = {
  "impostor.handoffEyebrow": "Podaj telefon",
  "impostor.handoffSub": "Reszta nie patrzy w ekran!",
  "impostor.handoffCta": "Jestem {name}",
+ "impostor.wordLang": "Język hasła",
  "impostor.roleHeading": "{name}, Twoja rola",
  "impostor.veilTitle": "Przytrzymaj, żeby podejrzeć",
  "impostor.veilHint": "Puść palec, żeby natychmiast ukryć",
@@ -259,7 +260,7 @@ export const COPY = {
 
 export const LANGS = ['pl', 'en'];
 export const getLang = () => (state.settings.lang === 'en' ? 'en' : 'pl');
-const lookup = key => (getLang() === 'en' ? COPY_EN[key] : undefined) ?? COPY[key];
+const lookup = (key, lang = getLang()) => (lang === 'en' ? COPY_EN[key] : undefined) ?? COPY[key];
 
 /** Sync <html lang> and the tab title with the current language */
 export function applyDocumentLang() {
@@ -267,8 +268,11 @@ export function applyDocumentLang() {
   document.title = t('app.title');
 }
 
-export function t(key, vars = {}) {
-  const s = lookup(key);
+export function t(key, vars = {}) { return tIn(getLang(), key, vars); }
+
+/** Translate into a given language, regardless of the interface language */
+export function tIn(lang, key, vars = {}) {
+  const s = lookup(key, lang);
   if (s === undefined) { console.warn('[copy] missing', key); return key; }
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
 }

@@ -1,6 +1,7 @@
 // Ekipa — Impostor: state machine + S13 handoff, S14 reveal, S15 discuss, S16 vote, S17 verdict
-import { t } from '../copy.js';
-import { h, btn, iconBtn, timerRing, toast, svgUse, chip, icon, scoreBadge, put } from '../ui/components.js';
+import { t, tIn, getLang, LANGS } from '../copy.js';
+import { save } from '../state.js';
+import { h, btn, iconBtn, timerRing, toast, svgUse, chip, icon, scoreBadge, put, tapFx } from '../ui/components.js';
 import { show } from '../router.js';
 import { createTimer } from '../ui/timer.js';
 import { createPile, shuffle } from '../data-loader.js';
@@ -13,11 +14,34 @@ import { showFinal } from '../screens/results.js';
 // Session points survive "Rewanż!" while the same group keeps playing
 let session = { key: '', scores: {} };
 
+/* Per-player word language: remembered on the player, defaults to the interface language */
+const LANG_NAMES = { pl: 'Polski', en: 'English' };
+const langOf = p => p.wordLang || getLang();
+const isMixed = players => new Set(players.map(langOf)).size > 1;
+/** Text for shared screens: in every language used at the table, e.g. "Kawa / Coffee" */
+const forTable = (S, byLang) => {
+  const used = [...new Set(S.players.map(langOf))].sort((a, b) => (b === getLang()) - (a === getLang()));
+  return [...new Set(used.map(l => byLang[l]))].join(' / ');
+};
+
+function langPicker(p, onChange) {
+  const current = langOf(p);
+  return h('div.word-lang', { role: 'radiogroup', 'aria-label': tIn(current, 'impostor.wordLang') },
+    LANGS.map(l => h('button.word-lang__opt', {
+      type: 'button', role: 'radio', lang: l, 'aria-checked': String(l === current), text: LANG_NAMES[l],
+      on: { click: () => { tapFx(); if (l === langOf(p)) return; p.wordLang = l; save(); onChange(); } },
+    })));
+}
+
 export function startImpostor(cfg) {
   const players = cfg.players;
   const key = players.map(p => p.id).sort().join(',');
   if (session.key !== key) session = { key, scores: Object.fromEntries(players.map(p => [p.id, 0])) };
-  const pile = createPile('impostor', { category: cfg.category, onReshuffle: () => toast(t('toast.deckReshuffled'), 'info') });
+  const pile = createPile('impostor', {
+    category: cfg.category,
+    filter: isMixed(players) ? x => !x.local : undefined, // skip words only one culture knows
+    onReshuffle: () => toast(t('toast.deckReshuffled'), 'info'),
+  });
   const secret = pile.draw();
   const impostorIds = shuffle(players.map(p => p.id)).slice(0, cfg.impostorCount);
   const S = { cfg, players, secret, impostorIds, revealIndex: 0 };
@@ -25,26 +49,33 @@ export function startImpostor(cfg) {
   handoff(S);
 }
 
-const topRow = (S) => h('div.handoff-top',
-  h('span.progress-pill', { text: t('impostor.playerProgress', { current: S.revealIndex + 1, total: S.players.length }) }),
-  iconBtn('pause', t('nav.pause'), openPause));
+const topRow = (S, tl) => h('div.handoff-top',
+  h('span.progress-pill', { text: tl('impostor.playerProgress', { current: S.revealIndex + 1, total: S.players.length }) }),
+  iconBtn('pause', tl('nav.pause'), openPause));
 
 /* S13 */
-function handoff(S) {
+function handoff(S, anim) {
   const p = S.players[S.revealIndex];
-  const el = h('section.handoff', { 'aria-label': t('nav.passPhone') },
-    topRow(S),
-    h('span.handoff__eyebrow', { text: t('impostor.handoffEyebrow') }),
+  const lang = langOf(p);
+  const tl = (key, vars) => tIn(lang, key, vars);
+  const el = h('section.handoff', { lang, 'aria-label': tl('nav.passPhone') },
+    topRow(S, tl),
+    h('span.handoff__eyebrow', { text: tl('impostor.handoffEyebrow') }),
     svgUse('spot-handoff', { cls: 'handoff__art', viewBox: '0 0 180 150' }),
     h('h1.handoff__target', { text: p.name }),
-    h('p.handoff__sub', { text: t('impostor.handoffSub') }),
-    h('div.handoff__cta', btn(t('impostor.handoffCta', { name: p.name }), { size: 'lg', iconName: 'eye', onClick: () => reveal(S) })));
-  show({ el, game: 'impostor', gameplay: true });
+    h('p.handoff__sub', { text: tl('impostor.handoffSub') }),
+    h('div.word-lang-field',
+      h('span.field-label', { text: tl('impostor.wordLang') }),
+      langPicker(p, () => handoff(S, 'none'))),
+    h('div.handoff__cta', btn(tl('impostor.handoffCta', { name: p.name }), { size: 'lg', iconName: 'eye', onClick: () => reveal(S) })));
+  show({ el, game: 'impostor', gameplay: true }, anim ? { anim } : undefined);
 }
 
 /* S14 */
-function reveal(S) {
+function reveal(S, anim) {
   const p = S.players[S.revealIndex];
+  const lang = langOf(p);
+  const tl = (key, vars) => tIn(lang, key, vars);
   const isImp = S.impostorIds.includes(p.id);
   const last = S.revealIndex === S.players.length - 1;
   let holdTimer = 0;
@@ -52,12 +83,12 @@ function reveal(S) {
 
   const veil = h('div.word-card__veil',
     icon('eye'),
-    h('span.word-card__veil-title', { text: t('impostor.veilTitle') }),
-    h('span.word-card__veil-hint', { text: t('impostor.veilHint') }));
+    h('span.word-card__veil-title', { text: tl('impostor.veilTitle') }),
+    h('span.word-card__veil-hint', { text: tl('impostor.veilHint') }));
   const content = h('div.word-card__inner');
-  const card = h('article.word-card.word-card--secret', { 'aria-live': 'polite', tabindex: '0', role: 'button', 'aria-label': t('impostor.veilTitle') }, content, veil);
+  const card = h('article.word-card.word-card--secret', { 'aria-live': 'polite', tabindex: '0', role: 'button', 'aria-label': tl('impostor.veilTitle') }, content, veil);
 
-  const next = btn(last ? t('impostor.startDiscussCta') : t('impostor.nextPlayerCta'), {
+  const next = btn(last ? tl('impostor.startDiscussCta') : tl('impostor.nextPlayerCta'), {
     size: 'lg', iconName: last ? 'play' : 'pass', disabled: true,
     onClick: () => { hide(); if (last) discuss(S); else { S.revealIndex++; handoff(S); } },
   });
@@ -66,14 +97,14 @@ function reveal(S) {
     if (isImp) {
       card.classList.add('is-impostor');
       put(content, 
-        h('span.word-card__category', { text: t('impostor.yourRole') }),
-        h('h2.word-card__word', { text: t('impostor.impostorBadge') }),
-        h('p.word-card__sub', { text: S.cfg.hint ? t('impostor.impostorHintOn', { category: S.secret.categoryName }) : t('impostor.impostorHintOff') }));
+        h('span.word-card__category', { text: tl('impostor.yourRole') }),
+        h('h2.word-card__word', { text: tl('impostor.impostorBadge') }),
+        h('p.word-card__sub', { text: S.cfg.hint ? tl('impostor.impostorHintOn', { category: S.secret.categoryNames[lang] }) : tl('impostor.impostorHintOff') }));
     } else {
       put(content, 
-        h('span.word-card__category', { text: S.secret.categoryName }),
-        h('h2.word-card__word', { text: S.secret.word }),
-        h('p.word-card__sub', { text: t('impostor.crewSub') }));
+        h('span.word-card__category', { text: S.secret.categoryNames[lang] }),
+        h('h2.word-card__word', { text: S.secret.words[lang] }),
+        h('p.word-card__sub', { text: tl('impostor.crewSub') }));
     }
     card.classList.add('is-revealed');
   }
@@ -94,13 +125,14 @@ function reveal(S) {
   card.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); mount(); holdTimer = setTimeout(() => { peeked = true; next.disabled = false; }, 400); } });
   card.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') hide(); });
 
-  const el = h('div.screen.screen--fixed',
-    h('div.hud', h('span.progress-pill', { text: t('impostor.playerProgress', { current: S.revealIndex + 1, total: S.players.length }) }), iconBtn('pause', t('nav.pause'), openPause)),
-    h('h1.h-xl', { text: t('impostor.roleHeading', { name: p.name }) }),
+  const el = h('div.screen.screen--fixed', { lang },
+    h('div.hud', h('span.progress-pill', { text: tl('impostor.playerProgress', { current: S.revealIndex + 1, total: S.players.length }) }), iconBtn('pause', tl('nav.pause'), openPause)),
+    h('h1.h-xl', { text: tl('impostor.roleHeading', { name: p.name }) }),
+    langPicker(p, () => reveal(S, 'none')),
     h('div.card-stage', card),
     h('div.bottombar', next));
   void peeked;
-  show({ el, game: 'impostor', gameplay: true, onHide: hide, pause: hide, onLeave: hide });
+  show({ el, game: 'impostor', gameplay: true, onHide: hide, pause: hide, onLeave: hide }, anim ? { anim } : undefined);
 }
 
 /* S15 */
@@ -118,7 +150,7 @@ function discuss(S) {
   });
   const el = h('div.screen.screen--fixed',
     h('div.hud',
-      h('span.progress-pill', { text: S.cfg.hint ? t('impostor.categoryPill', { category: S.secret.categoryName }) : t('impostor.discussHeaderNoHint') }),
+      h('span.progress-pill', { text: S.cfg.hint ? t('impostor.categoryPill', { category: forTable(S, S.secret.categoryNames) }) : t('impostor.discussHeaderNoHint') }),
       iconBtn('pause', t('nav.pause'), openPause)),
     h('div.discuss-stage',
       ring,
@@ -186,7 +218,7 @@ function verdict(S, votedId) {
   let card;
   if (caught) {
     const wordSlot = h('div');
-    const reveal = btn(t('impostor.showWordBtn'), { variant: 'paper', iconName: 'eye', onClick: () => put(wordSlot, h('div.verdict__word', { text: S.secret.word })) });
+    const reveal = btn(t('impostor.showWordBtn'), { variant: 'paper', iconName: 'eye', onClick: () => put(wordSlot, h('div.verdict__word', { text: forTable(S, S.secret.words) })) });
     wordSlot.appendChild(reveal);
     const choice = h('div.stack',
       btn(t('impostor.impostorGuessedBtn'), { variant: 'danger', onClick: () => { choice.remove(); finish(true); } }),
@@ -201,7 +233,7 @@ function verdict(S, votedId) {
       h('span.verdict__badge', { text: t('impostor.missedBadge'), style: { background: 'var(--semantic-danger)' } }),
       h('h1.h-2xl', { text: t('impostor.missedTitle', { name: voted.name }) }),
       h('p.muted', { text: t('impostor.trueImpostor', { names: impNames }) }),
-      h('div.verdict__word', { text: t('impostor.wordWas', { word: S.secret.word }) }));
+      h('div.verdict__word', { text: t('impostor.wordWas', { word: forTable(S, S.secret.words) }) }));
   }
   const el = h('div.screen', h('div.screen__body.verdict-body', card), bar);
   show({ el, game: 'impostor', gameplay: true });
