@@ -1,6 +1,8 @@
 // Ekipa — S04 Settings
-import { t } from '../copy.js';
-import { h, topbar, toggle, btn, toast, confirmModal } from '../ui/components.js';
+import { t, getLang } from '../copy.js';
+import { totalWords } from '../data-loader.js';
+import { setLanguage } from '../language.js';
+import { h, topbar, toggle, segmented, btn, toast, confirmModal } from '../ui/components.js';
 import { show } from '../router.js';
 import { state, save, resetHistory, resetAll } from '../state.js';
 import { play } from '../audio.js';
@@ -12,6 +14,10 @@ export function openSettings(back) {
     topbar({ title: t('settings.title'), onBack: back }),
     h('div.screen__body',
       h('div.stack', { style: { gap: '14px' } },
+        segmented({
+          label: t('settings.langLabel'), value: getLang(), options: [['pl', 'Polski'], ['en', 'English']],
+          onChange: v => { setLanguage(v); openSettings(back); toast(t('lang.changed'), 'success'); },
+        }),
         toggle({
           label: t('settings.soundLabel'), hint: t('settings.soundHint'), checked: state.settings.sound,
           onChange: v => { state.settings.sound = v; save(); if (v) play('tap'); },
@@ -35,6 +41,6 @@ export function openSettings(back) {
             if (ok) { resetAll(); openSettings(back); }
           },
         })),
-      h('p.footer-note', { text: t('app.versionFooter') })));
+      h('p.footer-note', { text: t('app.versionFooter', { n: totalWords() }) })));
   show({ el, onBack: back });
 }

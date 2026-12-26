@@ -15,7 +15,7 @@ import { CATEGORIES } from '../data-loader.js';
 
 export function startCzolko(cfg) {
   let queue;
-  if (cfg.mode === 'quick') queue = [{ id: 'q', name: 'Ty', target: t('czolko.handoffQuickTarget') }];
+  if (cfg.mode === 'quick') queue = [{ id: 'q', name: t('czolko.you'), target: t('czolko.handoffQuickTarget') }];
   else if (state.players.length >= 2) queue = state.players.map(p => ({ id: p.id, name: p.name }));
   else queue = [1, 2].map(n => ({ id: 'g' + n, name: t('czolko.player', { n }) }));
   const S = {
@@ -74,7 +74,7 @@ function handoff(S) {
       handoff(S);
     } }));
   }
-  const el = h('section.handoff', { 'aria-label': 'Przekaż telefon' },
+  const el = h('section.handoff', { 'aria-label': t('nav.passPhone') },
     h('div.handoff-top', h('span.progress-pill', { text: S.categoryName }), iconBtn('pause', t('nav.pause'), openPause)),
     h('span.handoff__eyebrow', { text: t('czolko.handoffEyebrow') }),
     svgUse('mascot-czolko', { cls: 'handoff__art', viewBox: '0 0 120 120' }),

@@ -1,7 +1,11 @@
-// Ekipa — complete Polish copy deck (spec section 8)
+// Ekipa — complete Polish copy deck (spec section 8); English lives in copy.en.js
+import { state } from './state.js';
+import { COPY_EN } from './copy.en.js';
+
 export const COPY = {
  "app.name": "Ekipa",
- "app.versionFooter": "Ekipa v2.0 · Działa offline · 1500+ haseł",
+ "app.title": "Ekipa — Gry imprezowe",
+ "app.versionFooter": "Ekipa v2.2 · Działa offline · {n} haseł",
  "loading.0": "Tasujemy hasła i chłodzimy klimat...",
  "loading.1": "Ładujemy 1500+ haseł. Dolejcie sobie w tym czasie.",
  "loading.2": "Odpalamy imprezę. Zaraz lecimy!",
@@ -16,6 +20,15 @@ export const COPY = {
  "nav.pause": "Pauza",
  "nav.done": "Gotowe",
  "nav.cancel": "Anuluj",
+ "nav.passPhone": "Przekaż telefon",
+ "lang.switchAria": "Switch to English",
+ "lang.changed": "Gramy po polsku!",
+ "settings.langLabel": "Język",
+ "stepper.less": "Zmniejsz: {label}",
+ "stepper.more": "Zwiększ: {label}",
+ "tabu.dontSay": "Nie mów",
+ "impostor.yourRole": "Twoja rola",
+ "czolko.you": "Ty",
  "home.heading": "W co dzisiaj lecimy?",
  "home.tabu.title": "Tabu",
  "home.tabu.badge": "4+ graczy · Drużyny",
@@ -244,13 +257,23 @@ export const COPY = {
  "impostor.categoryPill": "Kategoria: {category}"
 };
 
+export const LANGS = ['pl', 'en'];
+export const getLang = () => (state.settings.lang === 'en' ? 'en' : 'pl');
+const lookup = key => (getLang() === 'en' ? COPY_EN[key] : undefined) ?? COPY[key];
+
+/** Sync <html lang> and the tab title with the current language */
+export function applyDocumentLang() {
+  document.documentElement.lang = getLang();
+  document.title = t('app.title');
+}
+
 export function t(key, vars = {}) {
-  let s = COPY[key];
+  const s = lookup(key);
   if (s === undefined) { console.warn('[copy] missing', key); return key; }
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
 }
 
 export function pick(prefix) {
   const keys = Object.keys(COPY).filter(k => k.startsWith(prefix + '.'));
-  return COPY[keys[Math.floor(Math.random() * keys.length)]];
+  return lookup(keys[Math.floor(Math.random() * keys.length)]);
 }

@@ -7,6 +7,8 @@ import { releaseWakeLock } from '../wakelock.js';
 import { openPlayers } from './players.js';
 import { openSettings } from './settings.js';
 import { openSetup } from './setup.js';
+import { totalWords } from '../data-loader.js';
+import { langToggle } from '../language.js';
 
 export const GAMES = ['tabu', 'impostor', 'tajniacy', 'czolko'];
 
@@ -44,10 +46,11 @@ export function goHome() {
     h('header.topbar.home-bar',
       svgUse('brand-logo', { cls: 'home-bar__logo', viewBox: '0 0 240 84' }),
       h('div.home-bar__actions',
+        langToggle(goHome),
         iconBtn('players', t('nav.players'), () => openPlayers(goHome), { badge: count > 0 ? String(count) : null }),
         iconBtn('settings', t('nav.settings'), () => openSettings(goHome)))),
     h('h1.home-heading', { text: t('home.heading') }),
     h('div.tile-stack', tiles),
-    h('p.home-foot', { text: t('app.versionFooter') }));
+    h('p.home-foot', { text: t('app.versionFooter', { n: totalWords() }) }));
   show({ el, game: null, onBack: null });
 }

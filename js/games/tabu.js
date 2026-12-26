@@ -37,7 +37,7 @@ function teamScores(S) {
 
 /* S10 */
 function handoff(S) {
-  const el = h('section.handoff', { 'aria-label': 'Przekaż telefon' },
+  const el = h('section.handoff', { 'aria-label': t('nav.passPhone') },
     h('div.handoff-top',
       h('span.progress-pill', { text: t('tabu.roundPill', { current: S.round, total: S.cfg.rounds }) }),
       iconBtn('pause', t('nav.pause'), openPause)),
@@ -75,7 +75,7 @@ function playTurn(S) {
       h('div.word-card__head',
         h('span.word-card__category', { text: card.categoryName }),
         h('h2.word-card__word', { text: card.word })),
-      h('span.forbidden-label', { text: 'Nie mów' }),
+      h('span.forbidden-label', { text: t('tabu.dontSay') }),
       h('ul.word-card__forbidden', card.forbidden.map(w => h('li', { text: w })))));
   }
 
@@ -130,7 +130,7 @@ function review(S, log) {
   badge.classList.add('review-score');
   const recalc = () => {
     const sum = log.reduce((a, x) => a + POINTS(x.status, S.cfg.penalty), 0);
-    badge.set(`${sum >= 0 ? '+' : ''}${sum} pkt`);
+    badge.set(`${sum >= 0 ? '+' : ''}${sum} ${t('results.pointsSuffix')}`);
     return sum;
   };
   recalc();

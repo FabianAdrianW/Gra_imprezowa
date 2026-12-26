@@ -5,7 +5,7 @@ export const PLAYER_COLORS = ['#FF4D6D', '#B388FF', '#3DDC97', '#FFD23F', '#4D8B
 
 const DEFAULTS = () => ({
   players: [],
-  settings: { sound: true, vibration: true, czolkoButtons: false },
+  settings: { sound: true, vibration: true, czolkoButtons: false, lang: 'pl' },
   config: {
     tabu: { turnSeconds: 60, rounds: 4, passes: 2, penalty: true, category: 'all' },
     impostor: { impostorCount: 1, discussSeconds: 180, hint: true, category: 'all', excluded: [] },
@@ -64,6 +64,7 @@ export function resetHistory() {
 }
 export function resetAll() {
   const d = DEFAULTS();
+  d.settings.lang = state.settings.lang; // a reset should not switch the interface language
   Object.keys(state).forEach(k => delete state[k]);
   Object.assign(state, d);
   save();

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ekipa — Gry imprezowe",
   "short_name": "Ekipa",
-  "description": "4 gry imprezowe na jeden telefon: Tabu, Impostor, Tajniacy i Czółko. 1500+ polskich haseł, działa offline.",
+  "description": "4 gry imprezowe na jeden telefon: Tabu, Impostor, Tajniacy i Czółko. Po polsku i po angielsku, 4000 haseł, działa offline.",
   "lang": "pl",
   "dir": "ltr",
   "start_url": "./index.html",

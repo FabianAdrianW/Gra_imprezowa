@@ -108,8 +108,8 @@ export function stepper({ label, hint, value, min, max, step = 1, format = v => 
   const id = 'st-' + Math.random().toString(36).slice(2, 7);
   const out = h('output.stepper__value', { 'aria-live': 'polite' });
   let v = value;
-  const minus = iconBtn('remove', `Zmniejsz: ${label}`, () => set(v - step), { cls: 'stepper__btn' });
-  const plus = iconBtn('add', `Zwiększ: ${label}`, () => set(v + step), { cls: 'stepper__btn' });
+  const minus = iconBtn('remove', t('stepper.less', { label }), () => set(v - step), { cls: 'stepper__btn' });
+  const plus = iconBtn('add', t('stepper.more', { label }), () => set(v + step), { cls: 'stepper__btn' });
   const el = h('div.stepper', { role: 'group', 'aria-labelledby': id },
     h('div.stepper__info', h('span.stepper__label', { id, text: label }), hint && h('span.stepper__hint', { text: hint })),
     h('div.stepper__controls', minus, out, plus));

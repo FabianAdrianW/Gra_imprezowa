@@ -32,7 +32,7 @@ const topRow = (S) => h('div.handoff-top',
 /* S13 */
 function handoff(S) {
   const p = S.players[S.revealIndex];
-  const el = h('section.handoff', { 'aria-label': 'Przekaż telefon' },
+  const el = h('section.handoff', { 'aria-label': t('nav.passPhone') },
     topRow(S),
     h('span.handoff__eyebrow', { text: t('impostor.handoffEyebrow') }),
     svgUse('spot-handoff', { cls: 'handoff__art', viewBox: '0 0 180 150' }),
@@ -66,7 +66,7 @@ function reveal(S) {
     if (isImp) {
       card.classList.add('is-impostor');
       put(content, 
-        h('span.word-card__category', { text: 'Twoja rola' }),
+        h('span.word-card__category', { text: t('impostor.yourRole') }),
         h('h2.word-card__word', { text: t('impostor.impostorBadge') }),
         h('p.word-card__sub', { text: S.cfg.hint ? t('impostor.impostorHintOn', { category: S.secret.categoryName }) : t('impostor.impostorHintOff') }));
     } else {

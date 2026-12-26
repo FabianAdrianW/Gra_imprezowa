@@ -1,5 +1,5 @@
 // Ekipa — bootstrap: SW registration, SVG sprite injection, splash → home, deep links
-import { t } from './copy.js';
+import { t, applyDocumentLang } from './copy.js';
 import { loadDecks } from './data-loader.js';
 import { initRouter } from './router.js';
 import { unlockAudio } from './audio.js';
@@ -27,6 +27,7 @@ function deckError() {
 
 async function boot() {
   const started = performance.now();
+  applyDocumentLang();
   const sp = splash();
   unlockAudio();
   initRouter();

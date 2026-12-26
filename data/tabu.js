@@ -204,7 +204,7 @@ Taniec|muzyka,parkiet,partner,ruch,balet
 Golf|kij,dołek,piłeczka,pole,trawa
 Narty|stok,śnieg,zjeżdżać,kijki,wyciąg
 Olimpiada|medal,igrzyska,sportowcy,koła,złoto
-Kręgle|kula,kręgle,strike,tor,rzucać
+Kręgle|kula,pionki,strike,tor,rzucać
 Gra w karty|talia,poker,as,tasować,rozdanie
 Puzzle|elementy,układać,obrazek,kawałki,pudełko
 Ogrodnictwo|kwiaty,ziemia,ogród,sadzić,podlewać
@@ -408,5 +408,43 @@ Szczęśliwa liczba|siódemka,los,pech,cyfra,ulubiona
 Ostatnie słowo|kłótnia,mieć,koniec,rozmowa,racja
 Zakręt|droga,skręt,ostry,zwolnić,łuk
 Trzecie oko|czakra,czoło,widzieć,duchowe,intuicja
+`},
+{ id:'internet', name:'Internet i nowoczesne życie', lvl:2, cards:`
+Mem|śmieszny,obrazek,internet,podpis,wysłać
+TikTok|filmiki,aplikacja,taniec,krótkie,scrollować
+Ghosting|nie odpisywać,randka,zniknąć,wiadomość,ignorować
+Tinder|randki,przesuwać,para,aplikacja,w prawo
+Spoiler|zakończenie,film,zdradzić,serial,zepsuć
+Podcast|słuchać,odcinek,rozmowa,mikrofon,Spotify
+Hashtag|kratka,Instagram,post,znak,temat
+Zrzut ekranu|telefon,screen,zdjęcie,zapisać,wyświetlacz
+Autokorekta|błąd,pisać,telefon,słowo,poprawiać
+Unboxing|rozpakować,film,paczka,YouTube,nowy
+Praca zdalna|dom,laptop,biuro,Zoom,piżama
+Wideorozmowa|kamera,Zoom,rozmawiać,mikrofon,ekran
+Tryb samolotowy|telefon,lot,wyłączyć,zasięg,internet
+Zakupy online|Allegro,koszyk,paczka,sklep,kurier
+Escape room|zamknięty,zagadki,wyjść,godzina,pokój
+Wypalenie zawodowe|praca,zmęczenie,stres,urlop,dość
+Głosówka|nagrać,wiadomość,WhatsApp,słuchać,długa
+Clickbait|nagłówek,klikać,artykuł,szok,link
+Troll internetowy|komentarze,hejt,prowokować,forum,złośliwy
+Fake news|nieprawda,wiadomość,media,kłamstwo,informacja
+Smartwatch|zegarek,nadgarstek,kroki,Apple,powiadomienia
+Hulajnoga elektryczna|jechać,miasto,prąd,chodnik,wypożyczyć
+Czat grupowy|wiadomości,znajomi,Messenger,powiadomienia,wyciszyć
+Słaba bateria|telefon,ładowarka,procent,rozładowany,czerwona
+Ciasteczka|strona,akceptować,upiec,przeglądarka,zgoda
+Kod QR|skanować,aparat,kwadrat,czarno-biały,telefon
+Bitcoin|kryptowaluta,pieniądze,inwestować,internetowe,moneta
+Powerbank|ładować,telefon,bateria,przenośny,prąd
+Air fryer|smażyć,frytki,olej,kuchnia,powietrze
+Bubble tea|kulki,herbata,słomka,napój,tapioka
+Czerwona flaga|związek,ostrzeżenie,randka,kolor,toksyczny
+Influencerka|Instagram,obserwujący,reklama,zdjęcia,współpraca
+Kurier|paczka,dostarczać,InPost,drzwi,bus
+Siłownia od poniedziałku|postanowienie,ćwiczyć,karnet,jutro,trening
+Nieprzeczytane wiadomości|telefon,odpisać,mail,powiadomienia,skrzynka
+Tryb ciemny|ekran,czarny,oczy,jasny,noc
 `}
 ];

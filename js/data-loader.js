@@ -4,7 +4,10 @@
 //   IMPOSTOR: [{ id, name, pairs: "HASŁO/PODOBNE,..." }]
 //   TAJNIACY: ["Słowo", ...]
 //   CZOLKO:   [{ id, name, icon, words: "a,b,c" }]
+// English decks (data/en/*.js) use the same shapes under window.*_EN; their ids get an "en:" prefix so
+// used-word history is tracked separately per language.
 import { state, save } from './state.js';
+import { getLang } from './copy.js';
 
 const split = (s, sep = ',') => String(s || '').split(sep).map(x => x.trim()).filter(Boolean);
 
@@ -12,26 +15,34 @@ export const DECKS = { tabu: [], impostor: [], tajniacy: [], czolko: [] };
 export const CATEGORIES = { tabu: [], impostor: [], czolko: [] };
 
 export function loadDecks() {
-  const w = window;
+  const en = getLang() === 'en';
+  const sfx = en ? '_EN' : '';
+  const pre = en ? 'en:' : '';
+  const w = { TABU: window['TABU' + sfx], IMPOSTOR: window['IMPOSTOR' + sfx], TAJNIACY: window['TAJNIACY' + sfx], CZOLKO: window['CZOLKO' + sfx] };
   if (!Array.isArray(w.TABU) || !Array.isArray(w.IMPOSTOR) || !Array.isArray(w.TAJNIACY) || !Array.isArray(w.CZOLKO)) {
     throw new Error('deck-missing');
   }
   DECKS.tabu = w.TABU.flatMap(cat => split(cat.cards, '\n').map(line => {
     const [word, rest] = line.split('|');
-    return { id: `${cat.id}:${word.trim()}`, word: word.trim(), forbidden: split(rest).slice(0, 5), category: cat.id, categoryName: cat.name };
+    return { id: `${pre}${cat.id}:${word.trim()}`, word: word.trim(), forbidden: split(rest).slice(0, 5), category: cat.id, categoryName: cat.name };
   }));
   CATEGORIES.tabu = w.TABU.map(c => ({ id: c.id, name: c.name, count: DECKS.tabu.filter(x => x.category === c.id).length }));
 
   DECKS.impostor = w.IMPOSTOR.flatMap(cat => split(cat.pairs).map(pair => {
     const [word, similar] = pair.split('/').map(s => s.trim());
-    return { id: `${cat.id}:${word}`, word, similar, category: cat.id, categoryName: cat.name };
+    return { id: `${pre}${cat.id}:${word}`, word, similar, category: cat.id, categoryName: cat.name };
   }));
   CATEGORIES.impostor = w.IMPOSTOR.map(c => ({ id: c.id, name: c.name, count: DECKS.impostor.filter(x => x.category === c.id).length }));
 
-  DECKS.tajniacy = [...new Set(w.TAJNIACY.map(s => String(s).trim()).filter(Boolean))].map(word => ({ id: word, word }));
+  DECKS.tajniacy = [...new Set(w.TAJNIACY.map(s => String(s).trim()).filter(Boolean))].map(word => ({ id: pre + word, word }));
 
-  DECKS.czolko = w.CZOLKO.flatMap(cat => split(cat.words).map(word => ({ id: `${cat.id}:${word}`, word, category: cat.id, categoryName: cat.name })));
+  DECKS.czolko = w.CZOLKO.flatMap(cat => split(cat.words).map(word => ({ id: `${pre}${cat.id}:${word}`, word, category: cat.id, categoryName: cat.name })));
   CATEGORIES.czolko = w.CZOLKO.map(c => ({ id: c.id, name: c.name, count: DECKS.czolko.filter(x => x.category === c.id).length }));
+  // A saved category may not exist in the other language
+  for (const g of Object.keys(CATEGORIES)) {
+    const cfg = state.config[g];
+    if (cfg.category !== 'all' && !CATEGORIES[g].some(c => c.id === cfg.category)) cfg.category = 'all';
+  }
   return DECKS;
 }
 

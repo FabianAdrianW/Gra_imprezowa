@@ -1,5 +1,5 @@
 // Ekipa — offline-first service worker
-const CACHE = 'ekipa-v2.1.0';
+const CACHE = 'ekipa-v2.2.0';
 const FONTS = 'ekipa-fonts-v1';
 const PRECACHE_URLS = [
   './',
@@ -26,8 +26,14 @@ const PRECACHE_URLS = [
   './data/impostor.js',
   './data/tabu.js',
   './data/tajniacy.js',
+  './data/en/czolko.js',
+  './data/en/impostor.js',
+  './data/en/tabu.js',
+  './data/en/tajniacy.js',
   './js/audio.js',
   './js/copy.js',
+  './js/copy.en.js',
+  './js/language.js',
   './js/data-loader.js',
   './js/games/czolko.js',
   './js/games/impostor.js',
@@ -57,7 +63,7 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE_URLS)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE_URLS.map(u => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {
